@@ -1,0 +1,38 @@
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Job Title</label>
+    <input type="text" name="title" value="{{ (job.title if job else '') or '' }}" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+</div>
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Description</label>
+    <textarea name="description" rows="4" class="w-full border border-slate-300 rounded-lg px-3 py-2">{{ (job.description if job else '') or '' }}</textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+    <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">Salary</label>
+        <input type="text" name="salary" value="{{ (job.salary if job else '') or '' }}" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">Location</label>
+        <input type="text" name="location" value="{{ (job.location if job else '') or '' }}" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">Experience</label>
+        <input type="text" name="experience" value="{{ (job.experience if job else '') or '' }}" placeholder="e.g. 2-4 years" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">Job Type</label>
+        <select name="job_type" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+            {% for t in ["Full-time", "Part-time", "Internship", "Contract"] %}
+            <option value="{{ t }}" {% if job and job.job_type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Skills</label>
+    <input type="text" name="skills" value="{{ (job.skills if job else '') or '' }}" placeholder="e.g. Python, SQL" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+</div>
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Application Deadline</label>
+    <input type="date" name="deadline" value="{{ (job.deadline if job else '') or '' }}" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+</div>

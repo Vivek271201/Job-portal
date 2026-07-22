@@ -1,0 +1,45 @@
+{% extends "layouts/base.html" %}
+{% block title %}{% if mode == "employer" %}My Jobs{% else %}Browse Jobs{% endif %}{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">{% if mode == "employer" %}My Jobs{% else %}Browse Jobs{% endif %}</h1>
+    {% if mode == "employer" %}
+    <a href="/employer/jobs/add" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700">+ Post a Job</a>
+    {% endif %}
+</div>
+
+{% if mode != "employer" %}
+<form method="get" class="mb-6">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search by title, location, or skill..." class="w-full border border-slate-300 rounded-lg px-4 py-2">
+</form>
+{% endif %}
+
+{% if jobs %}
+<div class="space-y-3">
+    {% for job in jobs %}
+    <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+        <div>
+            <p class="font-medium">{{ job.title }}</p>
+            <p class="text-sm text-slate-500">
+                {% if mode != "employer" %}{{ job.company_name }} &middot; {% endif %}{{ job.location }}
+                {% if job.salary %} &middot; {{ job.salary }}{% endif %}
+            </p>
+        </div>
+        <div class="flex gap-3 text-sm items-center">
+            {% if mode == "employer" %}
+                <a href="/employer/jobs/{{ job.job_id }}/applications" class="text-indigo-600 hover:underline">Applicants</a>
+                <a href="/employer/jobs/{{ job.job_id }}/edit" class="text-slate-500 hover:underline">Edit</a>
+                <form method="post" action="/employer/jobs/{{ job.job_id }}/delete" onsubmit="return confirm('Delete this job?')">
+                    <button type="submit" class="text-red-500 hover:underline">Delete</button>
+                </form>
+            {% else %}
+                <a href="/jobs/{{ job.job_id }}" class="text-indigo-600 hover:underline">View Details &rarr;</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-slate-500 text-sm">No jobs found.</p>
+{% endif %}
+{% endblock %}

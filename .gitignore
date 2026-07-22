@@ -1,0 +1,27 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+
+# SSL certificates
+certs/
+
+# Uploaded resumes
+uploads/resumes/*
+!uploads/resumes/.gitkeep
+
+# Static generated files
+static/*
+!static/.gitkeep
+
+# General uploads
+uploads/*
+!uploads/resumes/
+!uploads/resumes/.gitkeep

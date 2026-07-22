@@ -1,0 +1,37 @@
+{% extends "layouts/base.html" %} {% block title %}Complete Your Profile{% endblock %} {% block content %}
+<div class="max-w-lg mx-auto bg-white p-8 rounded-xl border border-slate-200">
+    <h1 class="text-2xl font-semibold mb-6">{% if seeker and seeker.full_name %}Edit Profile{% else %}Complete Your Profile{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1">Full Name</label>
+            <input type="text" name="full_name" value="{{ (seeker.full_name if seeker else '') or '' }}" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1">Phone</label>
+            <input type="text" name="phone" value="{{ (seeker.phone if seeker else '') or '' }}" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1">Education</label>
+            <textarea name="education" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2">{{ (seeker.education if seeker else '') or '' }}</textarea>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1">Skills</label>
+            <input type="text" name="skills" value="{{ (seeker.skills if seeker else '') or '' }}" placeholder="e.g. Python, SQL, React" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1">Experience</label>
+            <textarea name="experience" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2">{{ (seeker.experience if seeker else '') or '' }}</textarea>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1">Address</label>
+            <textarea name="address" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2">{{ (seeker.address if seeker else '') or '' }}</textarea>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1">Resume</label>
+            <input type="file" name="resume" accept=".pdf,.doc,.docx" class="w-full text-sm"> {% if seeker and seeker.resume_path %}
+            <p class="text-xs text-slate-400 mt-1">A resume is already on file. Uploading a new one will replace it.</p>{% endif %}
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white rounded-lg py-2 font-medium hover:bg-indigo-700">Save Profile</button>
+    </form>
+</div>
+{% endblock %}

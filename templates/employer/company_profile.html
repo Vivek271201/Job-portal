@@ -1,0 +1,46 @@
+{% extends "layouts/base.html" %}
+{% block title %}Employer Dashboard{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">Employer Dashboard</h1>
+    <a href="/employer/jobs/add" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700">+ Post a Job</a>
+</div>
+
+{% if company %}
+<div class="bg-white p-6 rounded-xl border border-slate-200 mb-8">
+    <div class="flex justify-between items-start">
+        <div>
+            <h2 class="text-xl font-semibold">{{ company.company_name }}</h2>
+            <p class="text-slate-500 text-sm">{{ company.location }} &middot; {{ company.industry }}</p>
+        </div>
+        <a href="/employer/company/edit" class="text-indigo-600 text-sm hover:underline">Edit</a>
+    </div>
+    <p class="text-slate-600 mt-3 text-sm">{{ company.description }}</p>
+</div>
+{% else %}
+<div class="bg-amber-50 border border-amber-200 text-amber-800 p-4 rounded-xl mb-8">
+    You haven't added your company details yet.
+    <a href="/employer/company/add" class="font-medium hover:underline">Add company profile &rarr;</a>
+</div>
+{% endif %}
+
+<h2 class="text-lg font-semibold mb-3">Your Job Postings</h2>
+{% if jobs %}
+<div class="space-y-3">
+    {% for job in jobs %}
+    <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+        <div>
+            <p class="font-medium">{{ job.title }}</p>
+            <p class="text-sm text-slate-500">{{ job.location }} &middot; {{ job.job_type }}</p>
+        </div>
+        <div class="flex gap-3 text-sm">
+            <a href="/employer/jobs/{{ job.job_id }}/applications" class="text-indigo-600 hover:underline">Applicants</a>
+            <a href="/employer/jobs/{{ job.job_id }}/edit" class="text-slate-500 hover:underline">Edit</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-slate-500 text-sm">No jobs posted yet.</p>
+{% endif %}
+{% endblock %}

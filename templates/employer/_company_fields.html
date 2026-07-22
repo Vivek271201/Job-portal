@@ -1,0 +1,24 @@
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Company Name</label>
+    <input type="text" name="company_name" value="{{ (company.company_name if company else '') or '' }}" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+</div>
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Phone</label>
+    <input type="text" name="phone" value="{{ (company.phone if company else '') or '' }}" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+</div>
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Website</label>
+    <input type="text" name="website" value="{{ (company.website if company else '') or '' }}" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+</div>
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Location</label>
+    <input type="text" name="location" value="{{ (company.location if company else '') or '' }}" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+</div>
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Industry</label>
+    <input type="text" name="industry" value="{{ (company.industry if company else '') or '' }}" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+</div>
+<div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Description</label>
+    <textarea name="description" rows="4" class="w-full border border-slate-300 rounded-lg px-3 py-2">{{ (company.description if company else '') or '' }}</textarea>
+</div>

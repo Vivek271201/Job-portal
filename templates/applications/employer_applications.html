@@ -1,0 +1,47 @@
+{% extends "layouts/base.html" %} {% block title %}Applicants — {{ job.title if job else "" }}{% endblock %} {% block content %}
+<h1 class="text-2xl font-semibold mb-1">Applicants</h1>
+<p class="text-slate-500 text-sm mb-6">{{ job.title }}</p>
+
+{% if applicants %}
+<div class="space-y-3">
+    {% for a in applicants %}
+    <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="font-medium">{{ a.full_name }}</p>
+                <p class="text-sm text-slate-500">{{ a.email }} &middot; {{ a.phone or "—" }}</p>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-full
+                {% if a.status == 'Approved' %}bg-green-100 text-green-700
+                {% elif a.status == 'Rejected' %}bg-red-100 text-red-700
+                {% else %}bg-slate-100 text-slate-600{% endif %}">{{ a.status }}</span>
+        </div>
+        <p class="text-sm text-slate-600 mt-2"><strong>Skills:</strong> {{ a.skills or "—" }}</p>
+        {% if a.resume_path %}
+        <a href="/employer/applications/{{ a.application_id }}/resume" class="text-indigo-600 text-sm hover:underline mt-2 inline-block">Download Resume</a> {% endif %}
+
+        <div class="flex gap-2 mt-3">
+            <form method="post" action="/employer/applications/{{ a.application_id }}/status">
+                <input type="hidden" name="job_id" value="{{ job.job_id }}">
+                <input type="hidden" name="status" value="Approved">
+                <button type="submit" class="text-xs px-3 py-1.5 rounded-lg bg-green-600 text-white font-medium hover:bg-green-700">Approve</button>
+            </form>
+            <form method="post" action="/employer/applications/{{ a.application_id }}/status">
+                <input type="hidden" name="job_id" value="{{ job.job_id }}">
+                <input type="hidden" name="status" value="Rejected">
+                <button type="submit" class="text-xs px-3 py-1.5 rounded-lg bg-red-600 text-white font-medium hover:bg-red-700">Reject</button>
+            </form>
+            {% if a.status != 'Pending' %}
+            <form method="post" action="/employer/applications/{{ a.application_id }}/status">
+                <input type="hidden" name="job_id" value="{{ job.job_id }}">
+                <input type="hidden" name="status" value="Pending">
+                <button type="submit" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 font-medium hover:bg-slate-50">Reset to Pending</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-slate-500 text-sm">No applications yet.</p>
+{% endif %} {% endblock %}

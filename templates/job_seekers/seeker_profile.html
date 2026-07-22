@@ -1,0 +1,37 @@
+{% extends "layouts/base.html" %} {% block title %}My Profile{% endblock %} {% block content %}
+<div class="max-w-lg mx-auto bg-white p-8 rounded-xl border border-slate-200">
+    <div class="flex justify-between items-start mb-6">
+        <h1 class="text-2xl font-semibold">My Profile</h1>
+        <a href="/seeker/add" class="text-indigo-600 text-sm hover:underline">Edit</a>
+    </div>
+    {% if seeker and seeker.full_name %}
+    <dl class="space-y-3 text-sm">
+        <div><dt class="text-slate-400">Name</dt>
+            <dd>{{ seeker.full_name }}</dd>
+        </div>
+        <div><dt class="text-slate-400">Phone</dt>
+            <dd>{{ seeker.phone or "—" }}</dd>
+        </div>
+        <div><dt class="text-slate-400">Education</dt>
+            <dd>{{ seeker.education or "—" }}</dd>
+        </div>
+        <div><dt class="text-slate-400">Skills</dt>
+            <dd>{{ seeker.skills or "—" }}</dd>
+        </div>
+        <div><dt class="text-slate-400">Experience</dt>
+            <dd>{{ seeker.experience or "—" }}</dd>
+        </div>
+        <div><dt class="text-slate-400">Address</dt>
+            <dd>{{ seeker.address or "—" }}</dd>
+        </div>
+        <div><dt class="text-slate-400">Resume</dt>
+            <dd>{% if seeker.resume_path %}Uploaded &check;{% else %}Not uploaded{% endif %}</dd>
+        </div>
+    </dl>
+    <a href="/jobs" class="mt-6 inline-block w-full text-center bg-indigo-600 text-white rounded-lg py-2 font-medium hover:bg-indigo-700">Browse Jobs &rarr;</a> {% else %}
+    <div class="bg-amber-50 border border-amber-200 text-amber-800 p-4 rounded-xl">
+        Your profile is incomplete. <a href="/seeker/add" class="font-medium hover:underline">Complete it now &rarr;</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

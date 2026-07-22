@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-6">My Applications</h1>
+{% if applications %}
+<div class="space-y-3">
+    {% for app in applications %}
+    <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+        <div>
+            <p class="font-medium">{{ app.title }}</p>
+            <p class="text-sm text-slate-500">{{ app.company_name }}</p>
+        </div>
+        <span class="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-600">{{ app.status }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-slate-500 text-sm">You haven't applied to any jobs yet. <a href="/jobs" class="text-indigo-600 hover:underline">Browse jobs &rarr;</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+<nav class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="/" class="font-bold text-lg text-indigo-600">Job Portal</a>
+        <div class="flex items-center gap-4 text-sm">
+            <a href="/jobs" class="text-slate-600 hover:text-indigo-600">Browse Jobs</a>
+            {% if request.session.get("employer_id") %}
+                <a href="/employer/dashboard" class="text-slate-600 hover:text-indigo-600">Dashboard</a>
+                <a href="/employer/jobs" class="text-slate-600 hover:text-indigo-600">My Jobs</a>
+                <a href="/employer-auth/logout" class="text-red-500 hover:text-red-600">Logout</a>
+            {% elif request.session.get("seeker_id") %}
+                <a href="/seeker/profile" class="text-slate-600 hover:text-indigo-600">My Profile</a>
+                <a href="/seeker/applications" class="text-slate-600 hover:text-indigo-600">My Applications</a>
+                <a href="/seeker-auth/logout" class="text-red-500 hover:text-red-600">Logout</a>
+            {% else %}
+                <a href="/employer-auth/login" class="text-slate-600 hover:text-indigo-600">Employer Login</a>
+                <a href="/seeker-auth/login" class="text-slate-600 hover:text-indigo-600">Seeker Login</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>

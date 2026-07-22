@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% block title %}Apply — {{ job.title if job else "" }}{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-8 rounded-xl border border-slate-200">
+    <h1 class="text-2xl font-semibold mb-2">Apply for {{ job.title }}</h1>
+    <p class="text-slate-500 text-sm mb-6">{{ job.company_name }} &middot; {{ job.location }}</p>
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1">Resume (optional &mdash; leave blank to use the resume already on your profile)</label>
+            <input type="file" name="resume" accept=".pdf,.doc,.docx" class="w-full text-sm">
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white rounded-lg py-2 font-medium hover:bg-indigo-700">Submit Application</button>
+    </form>
+</div>
+{% endblock %}
