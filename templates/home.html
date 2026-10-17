@@ -1,11 +1,9 @@
-{% extends "layouts/base.html" %}
-{% block title %}Job Portal — Home{% endblock %}
-{% block content %}
+{% extends "layouts/base.html" %} {% block title %}Job Portal — Home{% endblock %} {% block content %}
 <div class="text-center py-16">
     <h1 class="text-4xl font-bold text-slate-900 mb-3">Welcome to Job Portal</h1>
     <p class="text-slate-500 mb-10">Connecting employers and job seekers.</p>
     <div class="flex justify-center gap-4">
-        <a href="/employer-auth/login" class="px-6 py-3 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition">I am an Employer</a>
+        <a href="/employer-auth/login" class="px-6 py-3 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition">I am an Company</a>
         <a href="/seeker-auth/login" class="px-6 py-3 rounded-lg bg-white border border-slate-300 text-slate-700 font-medium hover:bg-slate-100 transition">I am a Job Seeker</a>
     </div>
     <div class="mt-8">
